@@ -14,22 +14,17 @@ The script uses your saved Ark profile to authenticate and retrieve eligible rol
 
 ![SCA AWS CLI Demo](assets/sca-aws-cli-demo.gif)
 
-This demo shows a user who does not have static access to the AWS CLI. By using this script, the user can authenticate to CyberArk Secure Cloud Access (SCA), select from their available roles (as defined by policy), and automatically inject temporary AWS credentials into their local AWS config — enabling secure, role-based CLI access without needing long-term credentials. 
+This demo shows a user who does not have static access to the AWS CLI. By using this script, the user can authenticate to CyberArk Secure Cloud Access (SCA), select from their available roles (as defined by policy), and automatically inject temporary AWS credentials into their local AWS config — enabling secure, role-based CLI access without needing long-term credentials.
 
-## Requirements
+## Installation
 
- Python 3.13+ (tested; not officially supported by CyberArk yet)
-- Dependencies:
-  - `requests==2.32.5`
-  - `ark-sdk-python>=2.1.3`
-  - *(optional)* `python-dotenv>=1.0.0` if you want to use a `.env` file
-
-
-Install dependencies with:
+Install the tool globally using [`uv`](https://github.com/astral-sh/uv):
 
 ```bash
-pip install -r requirements.txt
+uv tool install git+https://github.com/MBCybr/sca-elevate-api@main
 ```
+
+This will make the `sca-elevate` command available in your PATH.
 
 ## Configuration
 
@@ -89,7 +84,7 @@ To use it:
 Run the CLI:
 
 ```bash
-python elevate.py
+sca-elevate
 ```
 
 You will be prompted for:
@@ -106,3 +101,29 @@ If AWS credentials are returned, they are written into `~/.aws/credentials` unde
 - The script will **never auto-select** a role; you will always be prompted.
 - For AWS, credentials are stored locally; for Azure/GCP, you may need to use other tools with the returned information.
 - If you cancel (`Ctrl+C`), the script exits cleanly without changes.
+
+## Development
+
+To contribute or develop locally:
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/MBCybr/sca-elevate-api.git
+   cd sca-elevate-api
+   ```
+
+2. Install in editable mode:
+   ```bash
+   uv tool install --editable .
+   ```
+
+3. After making changes, reinstall:
+   ```bash
+   uv tool install --editable . --reinstall
+   ```
+
+Alternatively, you can use pip to install dependencies and run directly:
+```bash
+pip install -r requirements.txt
+python elevate.py
+```
