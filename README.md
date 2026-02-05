@@ -57,7 +57,7 @@ export CYBERARK_API_BASE_URL="https://<subdomain>.sca.cyberark.cloud/api"
 
 ### Option 2: `.env` File
 
-If you install `python-dotenv`, you can create a `.env` file in your repo:
+You can create a `.env` file in your repo:
 
 ```
 CYBERARK_API_BASE_URL=https://<subdomain>.sca.cyberark.cloud/api
